@@ -307,6 +307,20 @@
         }
 
         displayNotes();
+
+        let skills = ["HTML", "CSS", "JavaScript", "GitHub", "Netlify", "Python"];
+
+        function showSkills() {
+          let text = "My skills: ";
+          skills.forEach(function(skill, index) {
+            text = text + skill;
+            if (index < skills.length - 1) {
+              text = text + ", ";
+            }
+          });
+          document.getElementById("skillsText").textContent = text;
+          console.log(skills.length + " skills total");
+        }
       </script>
     </div>
     <script>
@@ -314,6 +328,12 @@
         document.getElementById("message").innerText = "Thank you! John will contact you soon.";
       }
     </script>
+    <div class="card">
+      <h2>Python to JavaScript</h2>
+      <p id="skillsText">Click to see my skills</p>
+      <button onclick="showSkills()">Show Skills</button>
+    </div>
+
     <div class="card">
       <h2>Contact Me</h2>
       <p>Want to work together or see more of my projects?</p>
