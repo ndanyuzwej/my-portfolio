@@ -1,3 +1,354 @@
+<<<<<<< HEAD
+<!DOCTYPE html>
+<html>
+<head>
+  <title>John - Web Developer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background-color: #f0f4f8;
+      font-family: Arial;
+      text-align: center;
+      padding: 40px;
+    }
+    .card {
+      background: white;
+      width: 90%;
+      max-width: 400px;
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h1 { color: #1a73e8; }
+    p { color: #333333; font-size: 18px; }
+    img {
+      width: 150px;
+      border-radius: 50%;
+    }
+    a {
+      color: #1a73e8;
+      font-weight: bold;
+    }
+    button {
+      background-color: #1a73e8;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    li {
+      margin: 8px 0;
+      list-style: none;
+    }
+
+    .delete-btn {
+      background-color: #ff4444;
+      margin-left: 10px;
+      padding: 6px 12px;
+      font-size: 14px;
+    }
+
+    #taskInput {
+      padding: 8px;
+      font-size: 16px;
+    }
+    .done {
+      text-decoration: line-through;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="My_image.jpg" alt="My photo">
+    <h1>Hello, I'm John</h1>
+    <p>I am learning for 30 minutes every day to become a Web Developer.</p>
+    <p>I would like to become a software Developer</p>
+    <a href="https://github.com">See My Work</a>
+    <br>
+    <button onclick="sayHello()">Contact Me</button>
+    <p id="message"></p>
+    <h2>My Counter</h2>
+    <p id="encouragement"></p>
+    <p id="counter">0</p>
+    <button onclick="addOne()">+1</button>
+    <button onclick="minusOne()">-1</button>
+    <button onclick="resetCounter()">Reset</button>
+
+    <script>
+      let count = 0;
+      let task = document.getElementById("taskInput").value;
+
+      function updateDisplay() {
+        document.getElementById("counter").innerText = count;
+        localStorage.setItem("myCount", count);
+
+        if (count < 0) {
+          document.getElementById("encouragement").innerText = "Careful, you're below zero!";
+        } else if (count == 10) {
+          document.getElementById("encouragement").innerText = "You're getting good, John! You reached 10!";
+        } else {
+          document.getElementById("encouragement").innerText = "";
+        }
+      }
+
+      function addOne() {
+        count = count + 1;
+        updateDisplay();
+      }
+
+      function minusOne() {
+        count = count - 1;
+        updateDisplay();
+      }
+      function resetCounter() {
+        count = 0;
+        updateDisplay();
+      }
+    </script>
+    <h2>My To-Do List</h2>
+    <input id="taskInput" type="text" placeholder="Type a task...">
+    <button onclick="addTask()">Add Task</button>
+    <ul id="taskList"></ul>
+    <p id="tasksLeft"></p>
+    <button onclick="clearCompleted()">Clear Completed</button>
+
+    <h2>My Projects</h2>
+    <p>✅ Portfolio Website - This site you are on</p>
+    <p>✅ Counter App - With save, reset, and messages</p>
+    <p>✅ To-Do App - Add, Done, Delete, Clear Completed, saves after refresh</p>
+    <p>✅ Calculator App - Add, Subtract, Multiply, Divide, handles divide by 0</p>
+    <p>✅ Quiz App - 2 questions, score tracking, no double-counting, reset</p>
+    <p><strong>Tech I use:</strong> HTML, CSS, JavaScript, Netlify</p>
+    <p><strong>Goal:</strong> To become a Software Developer</p>
+
+    <h2>Calculator App</h2>
+    <input type="number" id="num1" placeholder="First number">
+    <input type="number" id="num2" placeholder="Second number">
+    <br><br>
+    <button onclick="calc('add')">+</button>
+    <button onclick="calc('minus')">-</button>
+    <button onclick="calc('multiply')">*</button>
+    <button onclick="calc('divide')">/</button>
+    <p id="calcResult">Result: 0</p>
+
+    <h2>Quiz App</h2>
+    <p id="question">What does HTML stand for?</p>
+    <button id="btnA" onclick="checkAnswer('a')">A) Hyper Text Markup Language</button><br><br>
+    <button id="btnB" onclick="checkAnswer('b')">B) High Tech Modern Language</button><br><br>
+    <button id="btnC" onclick="checkAnswer('c')">C) Hyper Tool Making Language</button><br><br>
+    <p id="quizResult">Score: 0</p>
+    <p id="quizFeedback">Pick an answer!</p>
+    <button onclick="nextQuestion()">Next Question</button>
+    <button onclick="resetQuiz()">Reset Quiz</button>
+
+    <h2>Notes App</h2>
+    <textarea id="noteInput" placeholder="Write your note here..." rows="3" style="width: 90%; padding: 8px;"></textarea>
+    <br><br>
+    <button onclick="addNote()">Save Note</button>
+    <button onclick="clearNotes()">Clear All Notes</button>
+    <input type="text" id="searchInput" placeholder="Search notes..." oninput="displayNotes()" style="width: 90%; padding: 8px; margin-top: 10px;">
+    <p id="notesCount">0 note(s)</p>
+    <div id="notesList"></div>
+
+    <script>
+      let tasks = [];
+
+      function saveTasks() {
+        localStorage.setItem("myTasks", JSON.stringify(tasks));
+      }
+      function addTask() {
+        let taskText = document.getElementById("taskInput").value;
+
+        if (taskText == "") {
+          return;
+        }
+        tasks.push({text: taskText, done: false });
+        saveTasks();
+        showTasks();
+        document.getElementById("taskInput").value = "";
+      }
+
+      function showTasks() {
+        let list = document.getElementById("taskList");
+        list.innerHTML = "";
+
+        for (let i = 0; i < tasks.length; i++) {
+          let newItem = document.createElement("li");
+          newItem.innerText = tasks[i].text;
+          if (tasks[i].done) {
+            newItem.classList.add("done");
+          }
+          let doneButton = document.createElement("button");
+          doneButton.innerText = "Done";
+          doneButton.className = "delete-btn";
+          doneButton.style.backgroundColor = "green";
+          doneButton.onclick = function() {
+            tasks[i].done = !tasks[i].done;
+              saveTasks();
+              showTasks();
+            };
+          newItem.appendChild(doneButton);
+
+        // let newItem = document.createElement("li");
+        // newItem.innerText = taskText;
+        let deleteButton = document.createElement("button");
+        deleteButton.innerText = "Delete";
+        deleteButton.className = "delete-btn";
+        deleteButton.onclick = function() {
+          tasks.splice(i, 1);
+          saveTasks();
+          showTasks();
+        };
+
+        newItem.appendChild(deleteButton);
+        document.getElementById("taskList").appendChild(newItem);
+        }
+        let left = tasks.filter(function(t) { return t.done == false; }).length;
+        document.getElementById("tasksLeft").innerText = left + " task(s) left";
+      }
+
+      function clearCompleted() {
+        tasks = tasks.filter(function(t) { return t.done == false; });
+        saveTasks();
+        showTasks();
+      }
+  
+      let saved = localStorage.getItem("myTasks");
+      if (saved) {
+        tasks = JSON.parse(saved);
+        showTasks();
+      }
+      let savedCount = localStorage.getItem("myCount");
+      if (savedCount !== null) {
+        count = Number(savedCount);
+        updateDisplay();
+      }
+      function calc(type) {
+        let a = Number(document.getElementById("num1").value);
+        let b = Number(document.getElementById("num2").value);
+        let result = 0;
+
+        if (type === "add") result = a + b;
+        if (type === "minus") result = a - b;
+        if (type === "multiply") result = a * b;
+        if (type === "divide") {
+          if (b === 0) {
+            document.getElementById("calcResult").textContent = "Result: Can't divide by 0";
+            return;
+          }
+          result = a / b;
+        }
+
+        document.getElementById("calcResult").textContent = "Result: " + result;
+      }
+      let quizScore = 0;
+      let currentQuestion = 1;
+      let answered = false;
+
+      function checkAnswer(answer) {
+        if (answered) return;
+
+        answered = true;
+        if (currentQuestion === 1 && answer === "a") {
+          quizScore = quizScore + 1;
+          document.getElementById("quizFeedback").textContent = "Correct! ✅";
+        } else if (currentQuestion === 2 && answer === "b") {
+          quizScore = quizScore + 1;
+          document.getElementById("quizFeedback").textContent = "Correct! ✅";
+        } else {
+          document.getElementById("quizFeedback").textContent = "Not quite, try the next one!";
+        }
+        document.getElementById("quizResult").textContent = "Score: " + quizScore;
+      }
+
+      function nextQuestion() {
+        if (currentQuestion === 1) {
+          currentQuestion = 2;
+          answered = false;
+          document.getElementById("question").textContent = "Which language styles a webpage?";
+          document.getElementById("btnA").textContent = "A) JavaScript";
+          document.getElementById("btnB").textContent = "B) CSS";
+          document.getElementById("btnC").textContent = "C) Python";
+          document.getElementById("quizFeedback").textContent = "Pick an answer!";
+          // Update buttons for Q2 - we reuse the same buttons, just change text in code below
+          // Simplest: edit the button text in HTML after you click Next is tricky,
+          // so for now change the buttons in your HTML to generic A/B/C after testing Q1
+        } else {
+          document.getElementById("quizFeedback").textContent = "Quiz done! Final score: " + quizScore + " / 2";
+        }
+      }
+
+      function resetQuiz() {
+        quizScore = 0;
+        currentQuestion = 1;
+        answered = false;
+        document.getElementById("question").textContent = "What does HTML stand for?";
+        document.getElementById("quizResult").textContent = "Score: 0";
+        document.getElementById("quizFeedback").textContent = "Pick an answer!";
+        document.getElementById("btnA").textContent = "A) Hyper Text Markup Language";
+        document.getElementById("btnB").textContent = "B) High Tech Modern Language";
+        document.getElementById("btnC").textContent = "C) Hyper Tool Making Language";
+      }
+
+      let notes = JSON.parse(localStorage.getItem("myNotes")) || [];
+
+      function displayNotes() {
+        let list = document.getElementById("notesList");
+        let search = document.getElementById("searchInput").value.toLowerCase();
+        list.innerHTML = "";
+
+        let filteredNotes = notes.filter(function(note) {
+          return note.text.toLowerCase().includes(search);
+        });
+
+        filteredNotes.forEach(function(note) {
+          let originalIndex = notes.indexOf(note);
+          let div = document.createElement("div");
+          div.style.cssText = "background:#f0f0f0; padding:10px; margin:8px 0; border-radius:8px; text-align:left;";
+          div.innerHTML = "<p>" + note.text + "</p><small>" + note.date + "</small><br><button onclick='deleteNote(" + originalIndex + ")'>Delete</button>";
+          list.appendChild(div);
+        });
+
+        document.getElementById("notesCount").textContent = filteredNotes.length + " note(s) shown / " + notes.length + " total";
+      }
+
+      function addNote() {
+        let text = document.getElementById("noteInput").value;
+        if (text === "") return;
+        let newNote = { text: text, date: new Date().toLocaleString() };
+        notes.push(newNote);
+        localStorage.setItem("myNotes", JSON.stringify(notes));
+        document.getElementById("noteInput").value = "";
+        displayNotes();
+      }
+
+      function deleteNote(index) {
+        notes = notes.filter(function(note, i) { return i !== index; });
+        localStorage.setItem("myNotes", JSON.stringify(notes));
+        displayNotes();
+      }
+
+      function clearNotes() {
+        notes = [];
+        localStorage.setItem("myNotes", JSON.stringify(notes));
+        displayNotes();
+      }
+
+      displayNotes();
+    </script>
+  </div>
+  <script>
+    function sayHello() {
+      document.getElementById("message").innerText = "Thank you! John will contact you soon.";
+    }
+  </script>
+</body>
+</html>
+=======
 <!DOCTYPE html>
 <html>
 <head>
@@ -292,3 +643,4 @@
   </script>
 </body>
 </html>
+>>>>>>> a3fa39676eb77081475a957d56806223fd7eedef
